@@ -1,0 +1,47 @@
+[project]
+name = "python-scrapping-sdk"
+version = "0.1.0"
+description = "Async Python SDK for Russian-language manga providers starting with MangaLib."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27.0",
+    "h2>=4.2.0",
+    "pydantic>=2.7.0",
+    "selectolax>=0.3.26",
+    "tenacity>=8.2.3",
+]
+
+[project.optional-dependencies]
+browser = [
+    "playwright>=1.52.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "respx>=0.21.0",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+manga-sdk-smoke = "manga_sdk.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/manga_sdk"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: marks integration tests",
+    "e2e: marks live end-to-end tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
